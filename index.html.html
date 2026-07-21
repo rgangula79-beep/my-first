@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rajesh Gangula — Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0e14;
+    --bg-raised: #10151d;
+    --bg-card: #131a24;
+    --line: #202834;
+    --text: #e7ebf0;
+    --text-dim: #8b96a5;
+    --accent: #4ee6c9;
+    --accent-dim: #2b8f7d;
+    --violet: #8b7bff;
+    --radius: 14px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  h1,h2,h3, .display{ font-family: 'Sora', sans-serif; }
+  .mono{ font-family: 'JetBrains Mono', monospace; }
+  a{ color: inherit; text-decoration: none; }
+
+  ::selection{ background: var(--accent); color: #04120f; }
+
+  /* background grid texture */
+  .grid-bg{
+    position: fixed; inset: 0; z-index: 0; pointer-events:none;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+  .glow{
+    position: fixed; z-index:0; pointer-events:none; filter: blur(120px); opacity: 0.35;
+    width: 620px; height: 620px; border-radius: 50%;
+    background: radial-gradient(circle, var(--accent), transparent 65%);
+    top: -220px; left: 50%; transform: translateX(-50%);
+  }
+
+  .wrap{ max-width: 980px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+
+  /* NAV */
+  nav{
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(10px);
+    background: rgba(10,14,20,0.6);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .inner{ display:flex; align-items:center; justify-content:space-between; padding: 16px 28px; max-width: 980px; margin:0 auto; }
+  .logo{ font-weight: 700; letter-spacing: 0.02em; font-size: 15px; display:flex; align-items:center; gap:8px; }
+  .logo .dot{ width:8px; height:8px; border-radius:50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .navlinks{ display:flex; gap: 28px; font-size: 14px; color: var(--text-dim); }
+  .navlinks a:hover{ color: var(--text); }
+  .navlinks .rescard{ font-family:'JetBrains Mono', monospace; font-size:12.5px; padding: 7px 14px; border:1px solid var(--line); border-radius: 8px; color: var(--text); }
+  .navlinks .rescard:hover{ border-color: var(--accent); color: var(--accent); }
+
+  /* HERO */
+  .hero{ padding: 96px 0 70px; }
+  .eyebrow{ font-family:'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); display:flex; align-items:center; gap:10px; margin-bottom: 22px;}
+  .eyebrow::before{ content:''; width: 26px; height: 1px; background: var(--accent); }
+  .hero h1{ font-size: clamp(38px, 6vw, 66px); font-weight: 800; line-height: 1.05; margin: 0 0 20px; letter-spacing: -0.02em; }
+  .hero h1 .accent{ color: var(--accent); }
+  .role-line{ font-size: clamp(16px,2.4vw,20px); color: var(--text-dim); margin-bottom: 34px; max-width: 620px; }
+  .role-line .cursor-role{ color: var(--text); font-family:'JetBrains Mono', monospace; font-weight:500; }
+  .role-line .blink{ display:inline-block; width:2px; height:1em; background: var(--accent); margin-left:2px; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero-actions{ display:flex; gap: 14px; flex-wrap: wrap; margin-bottom: 46px;}
+  .btn{ padding: 13px 24px; border-radius: 10px; font-size: 14px; font-weight: 600; display:inline-flex; align-items:center; gap:8px; transition: all .18s ease; }
+  .btn-primary{ background: var(--accent); color: #04120f; }
+  .btn-primary:hover{ background: #6ff0d8; transform: translateY(-1px); }
+  .btn-ghost{ border: 1px solid var(--line); color: var(--text); }
+  .btn-ghost:hover{ border-color: var(--accent); color: var(--accent); }
+
+  .chip-row{ display:flex; gap:10px; flex-wrap:wrap; }
+  .chip{ font-family:'JetBrains Mono', monospace; font-size: 12.5px; color: var(--text-dim); border: 1px solid var(--line); padding: 7px 12px; border-radius: 999px; display:flex; align-items:center; gap:7px; }
+  .chip b{ color: var(--text); font-weight:500; }
+
+  /* SECTION shared */
+  section{ padding: 64px 0; border-top: 1px solid var(--line); }
+  .sec-head{ display:flex; align-items:baseline; gap: 14px; margin-bottom: 40px; }
+  .sec-num{ font-family:'JetBrains Mono', monospace; color: var(--accent-dim); font-size: 13px; }
+  .sec-head h2{ font-size: 26px; font-weight: 700; margin:0; }
+  .sec-sub{ color: var(--text-dim); font-size: 15px; margin-top: -26px; margin-bottom: 40px; max-width: 560px; }
+
+  /* ABOUT */
+  .about-grid{ display:grid; grid-template-columns: 1.3fr 1fr; gap: 48px; }
+  .about-grid p{ color: var(--text-dim); font-size: 15.5px; margin: 0 0 16px; }
+  .about-grid p b{ color: var(--text); font-weight: 600; }
+  .facts{ display:flex; flex-direction:column; gap: 18px; }
+  .fact{ border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; background: var(--bg-raised); }
+  .fact .label{ font-family:'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom:6px; }
+  .fact .value{ font-size: 15px; font-weight: 600; }
+
+  @media (max-width: 760px){ .about-grid{ grid-template-columns: 1fr; } }
+
+  /* SKILLS */
+  .skill-stack{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .skill-card{ border:1px solid var(--line); background: var(--bg-raised); border-radius: var(--radius); padding: 22px; transition: border-color .2s ease, transform .2s ease; }
+  .skill-card:hover{ border-color: var(--accent-dim); transform: translateY(-3px); }
+  .skill-card .idx{ font-family:'JetBrains Mono', monospace; font-size:12px; color: var(--accent); margin-bottom:14px; display:block; }
+  .skill-card h3{ font-size: 17px; margin: 0 0 8px; }
+  .skill-card p{ font-size: 13.5px; color: var(--text-dim); margin:0; }
+  @media (max-width: 760px){ .skill-stack{ grid-template-columns: 1fr; } }
+
+  /* PROJECTS - editor window cards */
+  .proj-list{ display:flex; flex-direction:column; gap: 22px; }
+  .proj-card{ border:1px solid var(--line); border-radius: var(--radius); overflow:hidden; background: var(--bg-card); }
+  .proj-chrome{ display:flex; align-items:center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--bg-raised); }
+  .proj-chrome .dots{ display:flex; gap:6px; }
+  .proj-chrome .dots span{ width:9px; height:9px; border-radius:50%; background: #2a3441; }
+  .proj-chrome .tab{ margin-left: 10px; font-family:'JetBrains Mono', monospace; font-size: 12px; color: var(--text-dim); }
+  .proj-body{ padding: 26px; display:grid; grid-template-columns: 1fr auto; gap: 20px; align-items:start; }
+  .proj-body h3{ font-size: 19px; margin: 0 0 8px; }
+  .proj-body p{ color: var(--text-dim); font-size: 14.5px; max-width: 480px; margin: 0 0 14px; }
+  .proj-tags{ display:flex; gap: 8px; flex-wrap: wrap; }
+  .tag{ font-family:'JetBrains Mono', monospace; font-size: 11.5px; color: var(--accent); background: rgba(78,230,201,0.08); border:1px solid rgba(78,230,201,0.25); padding: 4px 10px; border-radius: 999px; }
+  .proj-status{ font-family:'JetBrains Mono', monospace; font-size: 12px; color: var(--violet); border:1px dashed rgba(139,123,255,0.4); padding: 5px 11px; border-radius: 999px; white-space: nowrap; height: fit-content; }
+  @media (max-width: 640px){ .proj-body{ grid-template-columns: 1fr; } }
+
+  .placeholder-note{ margin-top: 22px; font-size: 13px; color: var(--text-dim); border-left: 2px solid var(--accent-dim); padding-left: 14px; }
+
+  /* CONTACT */
+  .contact-card{ border:1px solid var(--line); border-radius: 20px; padding: 52px 44px; background: radial-gradient(circle at 30% 0%, rgba(78,230,201,0.08), transparent 60%), var(--bg-raised); text-align:center; }
+  .contact-card h2{ font-size: 30px; margin: 0 0 14px; }
+  .contact-card p{ color: var(--text-dim); max-width: 480px; margin: 0 auto 30px; font-size: 15px; }
+  .contact-links{ display:flex; justify-content:center; gap: 14px; flex-wrap:wrap; }
+
+  footer{ text-align:center; padding: 34px 0 46px; color: var(--text-dim); font-size: 13px; }
+
+  @media (prefers-reduced-motion: reduce){
+    .blink{ animation: none; }
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="glow"></div>
+
+<nav>
+  <div class="inner">
+    <div class="logo"><span class="dot"></span> RG</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#contact" class="rescard">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none; padding-top: 96px;">
+    <div class="eyebrow">HYDERABAD, TELANGANA, INDIA</div>
+    <h1>Rajesh Gangula<br>builds things for <span class="accent">the front end.</span></h1>
+    <div class="role-line">
+      Web developer at <b style="color:var(--text)">IBM</b> — focused on
+      <span class="cursor-role" id="roleText">Front-End Development</span><span class="blink"></span>
+    </div>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">See the work →</a>
+      <a href="mailto:rgangula79@gmail.com" class="btn btn-ghost">rgangula79@gmail.com</a>
+    </div>
+    <div class="chip-row">
+      <span class="chip">◆ <b>Web Development</b></span>
+      <span class="chip">◆ <b>Front-End Development</b></span>
+      <span class="chip">◆ <b>Content Creation</b></span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head"><span class="sec-num">01</span><h2>About</h2></div>
+    <div class="about-grid">
+      <div>
+        <p>Rajesh works in <b>web development at IBM</b>, based out of <b>Hyderabad, Telangana</b>. His focus sits at the intersection of clean front-end implementation and content that actually communicates — building interfaces people can use, and writing that helps them understand what they're looking at.</p>
+        <p>This page is intentionally lean: it's built to grow. Each section below is ready to hold real project write-ups, screenshots, and links as they come together.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><div class="label">Current role</div><div class="value">Web Development, IBM</div></div>
+        <div class="fact"><div class="label">Based in</div><div class="value">Hyderabad, India</div></div>
+        <div class="fact"><div class="label">Core focus</div><div class="value">Front-End Development</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head"><span class="sec-num">02</span><h2>What I work with</h2></div>
+    <div class="skill-stack">
+      <div class="skill-card">
+        <span class="idx">01</span>
+        <h3>Web Development</h3>
+        <p>End-to-end build work — from markup and styling to wiring up functional, maintainable pages.</p>
+      </div>
+      <div class="skill-card">
+        <span class="idx">02</span>
+        <h3>Front-End Development</h3>
+        <p>Interfaces built for clarity and responsiveness, with attention to how they actually feel to use.</p>
+      </div>
+      <div class="skill-card">
+        <span class="idx">03</span>
+        <h3>Content Creation</h3>
+        <p>Writing and structuring content so it supports the interface instead of just filling space.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK / PROJECTS (placeholders) -->
+  <section id="work">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Selected work</h2></div>
+    <div class="sec-sub">Placeholder slots below — swap in your real project name, description, tags, and a link whenever you're ready.</div>
+    <div class="proj-list">
+
+      <div class="proj-card">
+        <div class="proj-chrome"><div class="dots"><span></span><span></span><span></span></div><div class="tab">project-01.tsx</div></div>
+        <div class="proj-body">
+          <div>
+            <h3>Project Name Here</h3>
+            <p>One or two lines on what this project does, who it's for, and the problem it solves. Replace with your own summary.</p>
+            <div class="proj-tags"><span class="tag">React</span><span class="tag">CSS</span><span class="tag">API</span></div>
+          </div>
+          <div class="proj-status">◌ add link</div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-chrome"><div class="dots"><span></span><span></span><span></span></div><div class="tab">project-02.tsx</div></div>
+        <div class="proj-body">
+          <div>
+            <h3>Responsive Landing Page Rebuild</h3>
+            <p>Rebuilt a marketing landing page to be fully responsive and faster-loading — cleaner markup, optimized assets, and a mobile-first layout that held up across devices.</p>
+            <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          </div>
+          <div class="proj-status">◌ add link</div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-chrome"><div class="dots"><span></span><span></span><span></span></div><div class="tab">project-03.tsx</div></div>
+        <div class="proj-body">
+          <div>
+            <h3>Content-Driven Product Page</h3>
+            <p>Designed and wrote copy for a product page where content structure and UI worked together — clear hierarchy, scannable sections, and messaging that matched the interface.</p>
+            <div class="proj-tags"><span class="tag">Content</span><span class="tag">UI</span><span class="tag">Copywriting</span></div>
+          </div>
+          <div class="proj-status">◌ add link</div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-chrome"><div class="dots"><span></span><span></span><span></span></div><div class="tab">project-04.tsx</div></div>
+        <div class="proj-body">
+          <div>
+            <h3>Internal Dashboard UI</h3>
+            <p>Built the front-end for an internal tool — component-based layout, form handling, and API-driven data views focused on everyday usability over flash.</p>
+            <div class="proj-tags"><span class="tag">React</span><span class="tag">API</span><span class="tag">UI/UX</span></div>
+          </div>
+          <div class="proj-status">◌ add link</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="placeholder-note">Cards 2–4 now have illustrative titles/descriptions in your skill areas — swap in your real project names, summaries, tags, and links whenever you're ready (just edit the text in each card).</div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-card">
+      <h2>Let's connect</h2>
+      <p>Open to conversations about web development, front-end work, or content-focused projects.</p>
+      <div class="contact-links">
+        <a href="mailto:rgangula79@gmail.com" class="btn btn-primary">Email me</a>
+        <a href="https://www.linkedin.com/in/rajeshgangula-8a54b4421" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>© 2026 Rajesh Gangula. Built with care.</footer>
+
+<script>
+  const roles = ["Front-End Development", "Web Development", "Content Creation"];
+  let i = 0;
+  const el = document.getElementById('roleText');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!prefersReduced){
+    setInterval(() => {
+      i = (i + 1) % roles.length;
+      el.style.opacity = 0;
+      setTimeout(() => { el.textContent = roles[i]; el.style.opacity = 1; }, 220);
+    }, 2600);
+    el.style.transition = 'opacity .2s ease';
+  }
+</script>
+
+</body>
+</html>
